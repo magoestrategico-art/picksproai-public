@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import resultsData from "../../../public/data/public_results.json";
+import picksData from "../../../public/data/public_picks.json";
 import StatisticsCharts from "./StatisticsCharts";
+import CornerProfitChart from "./CornerProfitChart";
 
 type HistoricalResult = {
   id: string | number;
@@ -12,6 +14,9 @@ type HistoricalResult = {
   mercado: string;
   cuota: number;
   estado: string;
+  roi_tipo?: string;
+  market_key?: string;
+  event_id?: string;
 };
 
 type CalculatedResult = HistoricalResult & {
@@ -29,6 +34,85 @@ type PerformanceRow = {
 };
 
 const historicalResults = resultsData as HistoricalResult[];
+const activePicks = picksData as HistoricalResult[];
+const CORNER_MARKETS = [
+  { key: "corners_ht_over45", title: "Over 4.5 córners HT" },
+  { key: "corners_ft_over125", title: "Over 12.5 córners FT" },
+] as const;
+
+type CornerSummary = {
+  name: string;
+  total: number;
+  won: number;
+  lost: number;
+  pending: number;
+  void: number;
+  hitRate: number | null;
+  profit: number;
+  roi: number | null;
+  averageOdds: number | null;
+};
+
+function cornerSummary(name: string, rows: HistoricalResult[]): CornerSummary {
+  const won = rows.filter((row) => normalizeStatus(row.estado) === "won");
+  const lost = rows.filter((row) => normalizeStatus(row.estado) === "lost");
+  const pending = rows.filter((row) => ["pending", "pendiente", "active"].includes(normalizeStatus(row.estado))).length;
+  const voidCount = rows.filter((row) => ["void", "push", "canceled"].includes(normalizeStatus(row.estado))).length;
+  const settled = [...won, ...lost];
+  const profit = settled.reduce((sum, row) => sum + profitFor(row), 0);
+  return {
+    name, total: rows.length, won: won.length, lost: lost.length, pending, void: voidCount,
+    hitRate: settled.length ? (won.length / settled.length) * 100 : null,
+    profit,
+    roi: settled.length ? (profit / settled.length) * 100 : null,
+    averageOdds: rows.length ? rows.reduce((sum, row) => sum + row.cuota, 0) / rows.length : null,
+  };
+}
+
+function cornerResults() {
+  const unique = new Map<string, HistoricalResult>();
+  for (const row of [...historicalResults, ...activePicks]) {
+    if (!CORNER_MARKETS.some((market) => market.key === row.market_key)) continue;
+    const identity = row.event_id ? `${row.market_key}:${row.event_id}` : String(row.id);
+    if (!unique.has(identity) || normalizeStatus(row.estado) !== "pending") unique.set(identity, row);
+  }
+  return [...unique.values()];
+}
+
+function cornerEvolution(rows: HistoricalResult[]) {
+  let cumulative = 0;
+  return rows.filter((row) => ["won", "lost"].includes(normalizeStatus(row.estado)))
+    .sort((a, b) => parseDate(a.fecha).getTime() - parseDate(b.fecha).getTime() || String(a.id).localeCompare(String(b.id)))
+    .map((row) => {
+      cumulative += profitFor(row);
+      return {
+        date: new Intl.DateTimeFormat("es-ES", { day: "2-digit", month: "short" }).format(parseDate(row.fecha)),
+        match: `${row.local} vs ${row.visitante}`,
+        cumulative: Number(cumulative.toFixed(2)),
+      };
+    });
+}
+
+function CornerLeagueTable({ rows }: { rows: CornerSummary[] }) {
+  return (
+    <div className="results-table-wrap">
+      <table className="results-table performance-table">
+        <thead><tr><th>Liga</th><th>Picks</th><th>Ganados</th><th>Perdidos</th><th>Pendientes</th><th>Nulos</th><th>Acierto</th><th>Beneficio</th><th>ROI</th><th>Cuota media</th></tr></thead>
+        <tbody>{rows.map((row) => (
+          <tr key={row.name}>
+            <td data-label="Liga"><strong>{row.name}</strong></td>
+            <td data-label="Picks">{row.total}</td><td data-label="Ganados">{row.won}</td>
+            <td data-label="Perdidos">{row.lost}</td><td data-label="Pendientes">{row.pending}</td>
+            <td data-label="Nulos">{row.void}</td><td data-label="Acierto">{formatPercentage(row.hitRate)}</td>
+            <td data-label="Beneficio">{row.profit >= 0 ? "+" : ""}{row.profit.toFixed(2)} u</td>
+            <td data-label="ROI">{formatPercentage(row.roi, true)}</td>
+            <td data-label="Cuota media">{row.averageOdds?.toFixed(2) ?? "—"}</td>
+          </tr>
+        ))}</tbody>
+      </table>
+    </div>
+  );
+}
 
 export const metadata: Metadata = {
   title: "Estadísticas y rendimiento",
@@ -141,7 +225,15 @@ function PerformanceTable({ rows, label }: { rows: PerformanceRow[]; label: stri
 }
 
 export default function StatisticsPage() {
-  const results: CalculatedResult[] = historicalResults.map((result) => ({
+  const corners = cornerResults();
+  const cornerSections = CORNER_MARKETS.map((market) => {
+    const rows = corners.filter((row) => row.market_key === market.key);
+    const leagues = [...new Set(rows.map((row) => row.liga))]
+      .map((league) => cornerSummary(league, rows.filter((row) => row.liga === league)))
+      .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "es"));
+    return { ...market, summary: cornerSummary(market.title, rows), leagues, evolution: cornerEvolution(rows) };
+  });
+  const results: CalculatedResult[] = historicalResults.filter((result) => result.roi_tipo !== "TEORICO").map((result) => ({
     ...result,
     normalizedStatus: normalizeStatus(result.estado),
     profit: profitFor(result),
@@ -197,9 +289,9 @@ export default function StatisticsPage() {
         <div className="hero__glow" />
         <div className="container page-hero__content">
           <Link className="back-link" href="/">← Volver al inicio</Link>
-          <span className="eyebrow"><i /> Rendimiento histórico</span>
+          <span className="eyebrow"><i /> Seguimiento real</span>
           <h1>Estadísticas</h1>
-          <p>Análisis transparente del histórico público de Picks Pro AI.</p>
+          <p>Seguimiento de los mercados de córners y archivo histórico de goles.</p>
           <div className="hero-actions">
             <Link className="button-link button-link--secondary" href="/resultados">Ver resultados</Link>
           </div>
@@ -207,11 +299,62 @@ export default function StatisticsPage() {
       </header>
 
       <div className="container results-content">
+        <section aria-labelledby="corner-statistics-title">
+          <div className="section-heading">
+            <div>
+              <span className="section-kicker">Mercados principales</span>
+              <h2 id="corner-statistics-title">Estadísticas de córners</h2>
+            </div>
+          </div>
+          <p className="corner-statistics-note">Resultados del seguimiento real. Cuota de referencia fija 2.00; beneficio y ROI teóricos con 1 unidad por pick liquidado. Los pendientes y nulos no cuentan en la rentabilidad.</p>
+        </section>
+
+        {cornerSections.map((market) => (
+          <section className="statistics-section corner-market-section" aria-labelledby={`corner-${market.key}`} key={market.key}>
+            <div className="section-heading">
+              <div><span className="section-kicker">Cuota de referencia 2.00</span><h2 id={`corner-${market.key}`}>{market.title}</h2></div>
+              <span className="pick-count">{market.summary.total} picks</span>
+            </div>
+            <div className="results-stats">
+              {[
+                ["Total de picks", String(market.summary.total)],
+                ["Ganados", String(market.summary.won)],
+                ["Perdidos", String(market.summary.lost)],
+                ["Pendientes", String(market.summary.pending)],
+                ["Nulos", String(market.summary.void)],
+                ["Acierto", formatPercentage(market.summary.hitRate)],
+                ["Beneficio", `${market.summary.profit >= 0 ? "+" : ""}${market.summary.profit.toFixed(2)} u`],
+                ["ROI", formatPercentage(market.summary.roi, true)],
+                ["Cuota media", market.summary.averageOdds?.toFixed(2) ?? "—"],
+              ].map(([label, value]) => (
+                <article className="stat-card" key={label}><span>{label}</span><strong>{value}</strong></article>
+              ))}
+            </div>
+            {market.summary.won + market.summary.lost === 0 ? (
+              <p className="corner-empty-sample">Sin muestra suficiente de resultados liquidados para calcular acierto o ROI.</p>
+            ) : null}
+            <div className="corner-market-details">
+              <div>
+                <h3>Beneficio acumulado</h3>
+                <CornerProfitChart points={market.evolution} label={market.title} />
+              </div>
+              <div>
+                <h3>Por liga</h3>
+                {market.leagues.length ? <CornerLeagueTable rows={market.leagues} /> : <p className="corner-empty-sample">Todavía no hay picks registrados en este mercado.</p>}
+              </div>
+            </div>
+          </section>
+        ))}
+
+        <section className="statistics-section" aria-labelledby="goal-history-title">
+          <div className="section-heading"><div><span className="section-kicker">Archivo</span><h2 id="goal-history-title">Histórico de mercados de goles</h2></div></div>
+          <p className="corner-statistics-note">Over/Under 2.5, Ambos marcan y los demás mercados de goles conservan su histórico y gráficos.</p>
+        </section>
         <section aria-labelledby="statistics-summary-title">
           <div className="section-heading">
             <div>
               <span className="section-kicker">Resumen</span>
-              <h2 id="statistics-summary-title">Rendimiento general</h2>
+              <h2 id="statistics-summary-title">Resumen de goles</h2>
             </div>
           </div>
           <div className="results-stats">
