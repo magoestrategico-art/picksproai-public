@@ -1,0 +1,1530 @@
+{
+  "schema_version": 1,
+  "single_odds": 2.0,
+  "double_odds": 4.0,
+  "stake_per_double": 1.0,
+  "historical": {
+    "cutoff_utc": "2026-12-04T19:39:15.200690+00:00",
+    "summary": {
+      "blocks_total": 7,
+      "blocks_finished": 6,
+      "blocks_pending": 0,
+      "blocks_incomplete": 1,
+      "matches_used": 30,
+      "doubles_total": 60,
+      "won": 19,
+      "lost": 41,
+      "pending": 0,
+      "void": 0,
+      "hit_rate": 31.666666666666668,
+      "investment_total": 60,
+      "investment_settled": 60,
+      "return_units": 76.0,
+      "profit": 16.0,
+      "roi": 26.666666666666668,
+      "max_drawdown": 10.0,
+      "evolution": [
+        {
+          "block": "retrospective-1",
+          "date": "2026-11-07T19:45:00.000000+00:00",
+          "cumulative": 2.0
+        },
+        {
+          "block": "retrospective-2",
+          "date": "2026-11-08T15:30:00.000000+00:00",
+          "cumulative": 16.0
+        },
+        {
+          "block": "retrospective-3",
+          "date": "2026-11-21T15:00:00.000000+00:00",
+          "cumulative": 10.0
+        },
+        {
+          "block": "retrospective-4",
+          "date": "2026-11-23T18:00:00.000000+00:00",
+          "cumulative": 24.0
+        },
+        {
+          "block": "retrospective-5",
+          "date": "2026-11-29T14:00:00.000000+00:00",
+          "cumulative": 26.0
+        },
+        {
+          "block": "retrospective-6",
+          "date": "2026-11-29T14:05:00.000000+00:00",
+          "cumulative": 16.0
+        }
+      ]
+    },
+    "blocks": [
+      {
+        "id": "retrospective-1",
+        "source": "RETROSPECTIVE",
+        "block_id": null,
+        "registered_utc": null,
+        "state": "FINISHED",
+        "incomplete_reason": "",
+        "first_kickoff_utc": "2026-11-05T22:30:00.000000+00:00",
+        "matches": [
+          {
+            "selection_id": 3,
+            "event_id": "tni1yitT",
+            "league": "Brasil Serie B",
+            "home": "Botafogo SP",
+            "away": "Londrina",
+            "kickoff_utc": "2026-11-05T22:30:00.000000+00:00",
+            "corners_ht": 0,
+            "status": "LOST"
+          },
+          {
+            "selection_id": 6,
+            "event_id": "WfxZSgvB",
+            "league": "Premier League 2026-2027",
+            "home": "Fulham",
+            "away": "Newcastle",
+            "kickoff_utc": "2026-11-07T15:00:00.000000+00:00",
+            "corners_ht": 5,
+            "status": "WON"
+          },
+          {
+            "selection_id": 2,
+            "event_id": "G2RAVupA",
+            "league": "Suecia",
+            "home": "Degerfors",
+            "away": "GAIS",
+            "kickoff_utc": "2026-11-07T16:30:00.000000+00:00",
+            "corners_ht": 2,
+            "status": "LOST"
+          },
+          {
+            "selection_id": 10,
+            "event_id": "vZpq2zTq",
+            "league": "Jupiler Pro League 2026-2027",
+            "home": "Leuven",
+            "away": "KV Mechelen",
+            "kickoff_utc": "2026-11-07T17:15:00.000000+00:00",
+            "corners_ht": 9,
+            "status": "WON"
+          },
+          {
+            "selection_id": 9,
+            "event_id": "MF91ODmI",
+            "league": "Italia Serie A 2026-2027",
+            "home": "Roma",
+            "away": "Sassuolo",
+            "kickoff_utc": "2026-11-07T19:45:00.000000+00:00",
+            "corners_ht": 8,
+            "status": "WON"
+          }
+        ],
+        "doubles": [
+          {
+            "first_event_id": "tni1yitT",
+            "second_event_id": "WfxZSgvB",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "tni1yitT",
+            "second_event_id": "G2RAVupA",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "tni1yitT",
+            "second_event_id": "vZpq2zTq",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "tni1yitT",
+            "second_event_id": "MF91ODmI",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "WfxZSgvB",
+            "second_event_id": "G2RAVupA",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "WfxZSgvB",
+            "second_event_id": "vZpq2zTq",
+            "status": "WON",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 4.0,
+            "profit": 3.0,
+            "detail": "ambas selecciones ganadas"
+          },
+          {
+            "first_event_id": "WfxZSgvB",
+            "second_event_id": "MF91ODmI",
+            "status": "WON",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 4.0,
+            "profit": 3.0,
+            "detail": "ambas selecciones ganadas"
+          },
+          {
+            "first_event_id": "G2RAVupA",
+            "second_event_id": "vZpq2zTq",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "G2RAVupA",
+            "second_event_id": "MF91ODmI",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "vZpq2zTq",
+            "second_event_id": "MF91ODmI",
+            "status": "WON",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 4.0,
+            "profit": 3.0,
+            "detail": "ambas selecciones ganadas"
+          }
+        ],
+        "wins": 3,
+        "losses": 7,
+        "pending": 0,
+        "void": 0,
+        "stake_total": 10,
+        "return_units": 12.0,
+        "profit": 2.0
+      },
+      {
+        "id": "retrospective-2",
+        "source": "RETROSPECTIVE",
+        "block_id": null,
+        "registered_utc": null,
+        "state": "FINISHED",
+        "incomplete_reason": "",
+        "first_kickoff_utc": "2026-11-07T23:00:00.000000+00:00",
+        "matches": [
+          {
+            "selection_id": 4,
+            "event_id": "h2hwnsfl",
+            "league": "Brasil Serie B",
+            "home": "Vila Nova",
+            "away": "Criciúma",
+            "kickoff_utc": "2026-11-07T23:00:00.000000+00:00",
+            "corners_ht": 10,
+            "status": "WON"
+          },
+          {
+            "selection_id": 5,
+            "event_id": "IuCe0UK8",
+            "league": "China",
+            "home": "Shanghai Shenhua",
+            "away": "Qingdao West Coast",
+            "kickoff_utc": "2026-11-08T07:30:00.000000+00:00",
+            "corners_ht": 7,
+            "status": "WON"
+          },
+          {
+            "selection_id": 7,
+            "event_id": "dbfpFKaT",
+            "league": "Suecia",
+            "home": "Göteborg",
+            "away": "Malmö",
+            "kickoff_utc": "2026-11-08T13:00:00.000000+00:00",
+            "corners_ht": 8,
+            "status": "WON"
+          },
+          {
+            "selection_id": 12,
+            "event_id": "M109CYgU",
+            "league": "Premier League 2026-2027",
+            "home": "Brighton",
+            "away": "Brentford",
+            "kickoff_utc": "2026-11-08T14:00:00.000000+00:00",
+            "corners_ht": 4,
+            "status": "LOST"
+          },
+          {
+            "selection_id": 11,
+            "event_id": "rkT2X1Fc",
+            "league": "Suecia",
+            "home": "Brommapojkarna",
+            "away": "Mjallby",
+            "kickoff_utc": "2026-11-08T15:30:00.000000+00:00",
+            "corners_ht": 5,
+            "status": "WON"
+          }
+        ],
+        "doubles": [
+          {
+            "first_event_id": "h2hwnsfl",
+            "second_event_id": "IuCe0UK8",
+            "status": "WON",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 4.0,
+            "profit": 3.0,
+            "detail": "ambas selecciones ganadas"
+          },
+          {
+            "first_event_id": "h2hwnsfl",
+            "second_event_id": "dbfpFKaT",
+            "status": "WON",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 4.0,
+            "profit": 3.0,
+            "detail": "ambas selecciones ganadas"
+          },
+          {
+            "first_event_id": "h2hwnsfl",
+            "second_event_id": "M109CYgU",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "h2hwnsfl",
+            "second_event_id": "rkT2X1Fc",
+            "status": "WON",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 4.0,
+            "profit": 3.0,
+            "detail": "ambas selecciones ganadas"
+          },
+          {
+            "first_event_id": "IuCe0UK8",
+            "second_event_id": "dbfpFKaT",
+            "status": "WON",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 4.0,
+            "profit": 3.0,
+            "detail": "ambas selecciones ganadas"
+          },
+          {
+            "first_event_id": "IuCe0UK8",
+            "second_event_id": "M109CYgU",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "IuCe0UK8",
+            "second_event_id": "rkT2X1Fc",
+            "status": "WON",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 4.0,
+            "profit": 3.0,
+            "detail": "ambas selecciones ganadas"
+          },
+          {
+            "first_event_id": "dbfpFKaT",
+            "second_event_id": "M109CYgU",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "dbfpFKaT",
+            "second_event_id": "rkT2X1Fc",
+            "status": "WON",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 4.0,
+            "profit": 3.0,
+            "detail": "ambas selecciones ganadas"
+          },
+          {
+            "first_event_id": "M109CYgU",
+            "second_event_id": "rkT2X1Fc",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          }
+        ],
+        "wins": 6,
+        "losses": 4,
+        "pending": 0,
+        "void": 0,
+        "stake_total": 10,
+        "return_units": 24.0,
+        "profit": 14.0
+      },
+      {
+        "id": "retrospective-3",
+        "source": "RETROSPECTIVE",
+        "block_id": null,
+        "registered_utc": null,
+        "state": "FINISHED",
+        "incomplete_reason": "",
+        "first_kickoff_utc": "2026-11-08T15:30:00.000000+00:00",
+        "matches": [
+          {
+            "selection_id": 1,
+            "event_id": "z5sCTJEM",
+            "league": "Suecia",
+            "home": "Kalmar",
+            "away": "Sirius",
+            "kickoff_utc": "2026-11-08T15:30:00.000000+00:00",
+            "corners_ht": 2,
+            "status": "LOST"
+          },
+          {
+            "selection_id": 8,
+            "event_id": "Me9aWSp3",
+            "league": "Premier League 2026-2027",
+            "home": "Manchester Utd",
+            "away": "Aston Villa",
+            "kickoff_utc": "2026-11-08T16:30:00.000000+00:00",
+            "corners_ht": 5,
+            "status": "WON"
+          },
+          {
+            "selection_id": 15,
+            "event_id": "06dBY65d",
+            "league": "Francia Ligue 2 2026-2027",
+            "home": "Laval",
+            "away": "Montpellier",
+            "kickoff_utc": "2026-11-21T13:00:00.000000+00:00",
+            "corners_ht": 1,
+            "status": "LOST"
+          },
+          {
+            "selection_id": 17,
+            "event_id": "lWkYYEj2",
+            "league": "Suecia",
+            "home": "Mjallby",
+            "away": "Malmö",
+            "kickoff_utc": "2026-11-21T14:00:00.000000+00:00",
+            "corners_ht": 3,
+            "status": "LOST"
+          },
+          {
+            "selection_id": 13,
+            "event_id": "6VagL2x2",
+            "league": "Premier League 2026-2027",
+            "home": "Aston Villa",
+            "away": "Sunderland",
+            "kickoff_utc": "2026-11-21T15:00:00.000000+00:00",
+            "corners_ht": 5,
+            "status": "WON"
+          }
+        ],
+        "doubles": [
+          {
+            "first_event_id": "z5sCTJEM",
+            "second_event_id": "Me9aWSp3",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "z5sCTJEM",
+            "second_event_id": "06dBY65d",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "z5sCTJEM",
+            "second_event_id": "lWkYYEj2",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "z5sCTJEM",
+            "second_event_id": "6VagL2x2",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "Me9aWSp3",
+            "second_event_id": "06dBY65d",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "Me9aWSp3",
+            "second_event_id": "lWkYYEj2",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "Me9aWSp3",
+            "second_event_id": "6VagL2x2",
+            "status": "WON",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 4.0,
+            "profit": 3.0,
+            "detail": "ambas selecciones ganadas"
+          },
+          {
+            "first_event_id": "06dBY65d",
+            "second_event_id": "lWkYYEj2",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "06dBY65d",
+            "second_event_id": "6VagL2x2",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "lWkYYEj2",
+            "second_event_id": "6VagL2x2",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          }
+        ],
+        "wins": 1,
+        "losses": 9,
+        "pending": 0,
+        "void": 0,
+        "stake_total": 10,
+        "return_units": 4.0,
+        "profit": -6.0
+      },
+      {
+        "id": "retrospective-4",
+        "source": "RETROSPECTIVE",
+        "block_id": null,
+        "registered_utc": null,
+        "state": "FINISHED",
+        "incomplete_reason": "",
+        "first_kickoff_utc": "2026-11-21T15:00:00.000000+00:00",
+        "matches": [
+          {
+            "selection_id": 14,
+            "event_id": "YH1oNO7k",
+            "league": "Premier League 2026-2027",
+            "home": "Bournemouth",
+            "away": "Nottingham Forest",
+            "kickoff_utc": "2026-11-21T15:00:00.000000+00:00",
+            "corners_ht": 5,
+            "status": "WON"
+          },
+          {
+            "selection_id": 18,
+            "event_id": "2gtSfdDL",
+            "league": "Suecia",
+            "home": "Sirius",
+            "away": "Djurgarden",
+            "kickoff_utc": "2026-11-22T13:00:00.000000+00:00",
+            "corners_ht": 6,
+            "status": "WON"
+          },
+          {
+            "selection_id": 19,
+            "event_id": "URSKdIr9",
+            "league": "Suecia",
+            "home": "Brommapojkarna",
+            "away": "Halmstad",
+            "kickoff_utc": "2026-11-22T15:30:00.000000+00:00",
+            "corners_ht": 0,
+            "status": "LOST"
+          },
+          {
+            "selection_id": 16,
+            "event_id": "E7THzeZ8",
+            "league": "Jupiler Pro League 2026-2027",
+            "home": "Anderlecht",
+            "away": "Leuven",
+            "kickoff_utc": "2026-11-22T17:30:00.000000+00:00",
+            "corners_ht": 5,
+            "status": "WON"
+          },
+          {
+            "selection_id": 20,
+            "event_id": "f9Expua3",
+            "league": "Suecia",
+            "home": "Hammarby",
+            "away": "Göteborg",
+            "kickoff_utc": "2026-11-23T18:00:00.000000+00:00",
+            "corners_ht": 8,
+            "status": "WON"
+          }
+        ],
+        "doubles": [
+          {
+            "first_event_id": "YH1oNO7k",
+            "second_event_id": "2gtSfdDL",
+            "status": "WON",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 4.0,
+            "profit": 3.0,
+            "detail": "ambas selecciones ganadas"
+          },
+          {
+            "first_event_id": "YH1oNO7k",
+            "second_event_id": "URSKdIr9",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "YH1oNO7k",
+            "second_event_id": "E7THzeZ8",
+            "status": "WON",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 4.0,
+            "profit": 3.0,
+            "detail": "ambas selecciones ganadas"
+          },
+          {
+            "first_event_id": "YH1oNO7k",
+            "second_event_id": "f9Expua3",
+            "status": "WON",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 4.0,
+            "profit": 3.0,
+            "detail": "ambas selecciones ganadas"
+          },
+          {
+            "first_event_id": "2gtSfdDL",
+            "second_event_id": "URSKdIr9",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "2gtSfdDL",
+            "second_event_id": "E7THzeZ8",
+            "status": "WON",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 4.0,
+            "profit": 3.0,
+            "detail": "ambas selecciones ganadas"
+          },
+          {
+            "first_event_id": "2gtSfdDL",
+            "second_event_id": "f9Expua3",
+            "status": "WON",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 4.0,
+            "profit": 3.0,
+            "detail": "ambas selecciones ganadas"
+          },
+          {
+            "first_event_id": "URSKdIr9",
+            "second_event_id": "E7THzeZ8",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "URSKdIr9",
+            "second_event_id": "f9Expua3",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "E7THzeZ8",
+            "second_event_id": "f9Expua3",
+            "status": "WON",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 4.0,
+            "profit": 3.0,
+            "detail": "ambas selecciones ganadas"
+          }
+        ],
+        "wins": 6,
+        "losses": 4,
+        "pending": 0,
+        "void": 0,
+        "stake_total": 10,
+        "return_units": 24.0,
+        "profit": 14.0
+      },
+      {
+        "id": "retrospective-5",
+        "source": "RETROSPECTIVE",
+        "block_id": null,
+        "registered_utc": null,
+        "state": "FINISHED",
+        "incomplete_reason": "",
+        "first_kickoff_utc": "2026-11-24T19:45:00.000000+00:00",
+        "matches": [
+          {
+            "selection_id": 26,
+            "event_id": "UNsmWnwA",
+            "league": "Championship 2026-2027",
+            "home": "Sheffield Utd",
+            "away": "Southampton",
+            "kickoff_utc": "2026-11-24T19:45:00.000000+00:00",
+            "corners_ht": 6,
+            "status": "WON"
+          },
+          {
+            "selection_id": 21,
+            "event_id": "EVJqyTk1",
+            "league": "2. Bundesliga 2026-2027",
+            "home": "Bochum",
+            "away": "Darmstadt",
+            "kickoff_utc": "2026-11-27T17:30:00.000000+00:00",
+            "corners_ht": 5,
+            "status": "WON"
+          },
+          {
+            "selection_id": 22,
+            "event_id": "tMZ44Ddn",
+            "league": "Premier League 2026-2027",
+            "home": "Manchester Utd",
+            "away": "Brentford",
+            "kickoff_utc": "2026-11-28T15:00:00.000000+00:00",
+            "corners_ht": 4,
+            "status": "LOST"
+          },
+          {
+            "selection_id": 27,
+            "event_id": "UXr9QUnJ",
+            "league": "Eredivisie 2026-2027",
+            "home": "Feyenoord",
+            "away": "Ajax",
+            "kickoff_utc": "2026-11-29T13:30:00.000000+00:00",
+            "corners_ht": 6,
+            "status": "WON"
+          },
+          {
+            "selection_id": 28,
+            "event_id": "CjEboqtP",
+            "league": "Suecia",
+            "home": "Halmstad",
+            "away": "Mjallby",
+            "kickoff_utc": "2026-11-29T14:00:00.000000+00:00",
+            "corners_ht": 3,
+            "status": "LOST"
+          }
+        ],
+        "doubles": [
+          {
+            "first_event_id": "UNsmWnwA",
+            "second_event_id": "EVJqyTk1",
+            "status": "WON",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 4.0,
+            "profit": 3.0,
+            "detail": "ambas selecciones ganadas"
+          },
+          {
+            "first_event_id": "UNsmWnwA",
+            "second_event_id": "tMZ44Ddn",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "UNsmWnwA",
+            "second_event_id": "UXr9QUnJ",
+            "status": "WON",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 4.0,
+            "profit": 3.0,
+            "detail": "ambas selecciones ganadas"
+          },
+          {
+            "first_event_id": "UNsmWnwA",
+            "second_event_id": "CjEboqtP",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "EVJqyTk1",
+            "second_event_id": "tMZ44Ddn",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "EVJqyTk1",
+            "second_event_id": "UXr9QUnJ",
+            "status": "WON",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 4.0,
+            "profit": 3.0,
+            "detail": "ambas selecciones ganadas"
+          },
+          {
+            "first_event_id": "EVJqyTk1",
+            "second_event_id": "CjEboqtP",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "tMZ44Ddn",
+            "second_event_id": "UXr9QUnJ",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "tMZ44Ddn",
+            "second_event_id": "CjEboqtP",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "UXr9QUnJ",
+            "second_event_id": "CjEboqtP",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          }
+        ],
+        "wins": 3,
+        "losses": 7,
+        "pending": 0,
+        "void": 0,
+        "stake_total": 10,
+        "return_units": 12.0,
+        "profit": 2.0
+      },
+      {
+        "id": "retrospective-6",
+        "source": "RETROSPECTIVE",
+        "block_id": null,
+        "registered_utc": null,
+        "state": "FINISHED",
+        "incomplete_reason": "",
+        "first_kickoff_utc": "2026-11-29T14:00:00.000000+00:00",
+        "matches": [
+          {
+            "selection_id": 29,
+            "event_id": "fiL6mE5e",
+            "league": "Suecia",
+            "home": "Göteborg",
+            "away": "Sirius",
+            "kickoff_utc": "2026-11-29T14:00:00.000000+00:00",
+            "corners_ht": 1,
+            "status": "LOST"
+          },
+          {
+            "selection_id": 30,
+            "event_id": "jJEFohz8",
+            "league": "Suecia",
+            "home": "Malmö",
+            "away": "Brommapojkarna",
+            "kickoff_utc": "2026-11-29T14:00:00.000000+00:00",
+            "corners_ht": 6,
+            "status": "WON"
+          },
+          {
+            "selection_id": 23,
+            "event_id": "6TzEpJ5D",
+            "league": "Premier League 2026-2027",
+            "home": "Brighton",
+            "away": "Newcastle",
+            "kickoff_utc": "2026-11-29T14:05:00.000000+00:00",
+            "corners_ht": 2,
+            "status": "LOST"
+          },
+          {
+            "selection_id": 24,
+            "event_id": "MayL0VeB",
+            "league": "Premier League 2026-2027",
+            "home": "Sunderland",
+            "away": "Tottenham",
+            "kickoff_utc": "2026-11-29T14:05:00.000000+00:00",
+            "corners_ht": 1,
+            "status": "LOST"
+          },
+          {
+            "selection_id": 25,
+            "event_id": "xWHw1vjf",
+            "league": "Premier League 2026-2027",
+            "home": "Fulham",
+            "away": "Bournemouth",
+            "kickoff_utc": "2026-11-29T14:05:00.000000+00:00",
+            "corners_ht": 1,
+            "status": "LOST"
+          }
+        ],
+        "doubles": [
+          {
+            "first_event_id": "fiL6mE5e",
+            "second_event_id": "jJEFohz8",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "fiL6mE5e",
+            "second_event_id": "6TzEpJ5D",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "fiL6mE5e",
+            "second_event_id": "MayL0VeB",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "fiL6mE5e",
+            "second_event_id": "xWHw1vjf",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "jJEFohz8",
+            "second_event_id": "6TzEpJ5D",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "jJEFohz8",
+            "second_event_id": "MayL0VeB",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "jJEFohz8",
+            "second_event_id": "xWHw1vjf",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "6TzEpJ5D",
+            "second_event_id": "MayL0VeB",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "6TzEpJ5D",
+            "second_event_id": "xWHw1vjf",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          },
+          {
+            "first_event_id": "MayL0VeB",
+            "second_event_id": "xWHw1vjf",
+            "status": "LOST",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": 0.0,
+            "profit": -1.0,
+            "detail": "una o dos selecciones perdidas"
+          }
+        ],
+        "wins": 0,
+        "losses": 10,
+        "pending": 0,
+        "void": 0,
+        "stake_total": 10,
+        "return_units": 0.0,
+        "profit": -10.0
+      },
+      {
+        "id": "retrospective-7",
+        "source": "RETROSPECTIVE",
+        "block_id": null,
+        "registered_utc": null,
+        "state": "INCOMPLETE",
+        "incomplete_reason": "menos de cinco resultados al corte",
+        "first_kickoff_utc": "2026-12-02T20:15:00.000000+00:00",
+        "matches": [
+          {
+            "selection_id": 31,
+            "event_id": "8GZSb9QN",
+            "league": "Premier League 2026-2027",
+            "home": "Bournemouth",
+            "away": "Brighton",
+            "kickoff_utc": "2026-12-02T20:15:00.000000+00:00",
+            "corners_ht": 2,
+            "status": "LOST"
+          },
+          {
+            "selection_id": 32,
+            "event_id": "McCuQoPM",
+            "league": "Premier League 2026-2027",
+            "home": "Newcastle",
+            "away": "Manchester Utd",
+            "kickoff_utc": "2026-12-02T20:15:00.000000+00:00",
+            "corners_ht": 1,
+            "status": "LOST"
+          },
+          {
+            "selection_id": 33,
+            "event_id": "ht3BKPnp",
+            "league": "Premier League 2026-2027",
+            "home": "Tottenham",
+            "away": "Fulham",
+            "kickoff_utc": "2026-12-03T20:00:00.000000+00:00",
+            "corners_ht": 3,
+            "status": "LOST"
+          }
+        ],
+        "doubles": [],
+        "wins": 0,
+        "losses": 0,
+        "pending": 0,
+        "void": 0,
+        "stake_total": 0,
+        "return_units": 0,
+        "profit": 0
+      }
+    ],
+    "source_counts": {
+      "local_selections": 44,
+      "local_publications": 39,
+      "settled_at_cutoff": 33,
+      "settled_unpublished_at_cutoff": 5
+    }
+  },
+  "prospective": {
+    "summary": {
+      "blocks_total": 3,
+      "blocks_finished": 0,
+      "blocks_pending": 2,
+      "blocks_incomplete": 1,
+      "matches_used": 10,
+      "doubles_total": 20,
+      "won": 0,
+      "lost": 0,
+      "pending": 20,
+      "void": 0,
+      "hit_rate": null,
+      "investment_total": 20,
+      "investment_settled": 0,
+      "return_units": 0,
+      "profit": 0,
+      "roi": null,
+      "max_drawdown": 0.0,
+      "evolution": []
+    },
+    "blocks": [
+      {
+        "id": "prospective-1",
+        "source": "PROSPECTIVE",
+        "block_id": 1,
+        "registered_utc": "2026-12-04T19:39:15.200690+00:00",
+        "state": "PENDING",
+        "incomplete_reason": "",
+        "first_kickoff_utc": "2026-12-05T08:40:00.000000+00:00",
+        "matches": [
+          {
+            "selection_id": 42,
+            "event_id": "CtGox9Y9",
+            "league": "Australia A-League",
+            "home": "WS Wanderers",
+            "away": "Perth Glory",
+            "kickoff_utc": "2026-12-05T08:40:00.000000+00:00",
+            "corners_ht": null,
+            "status": "PENDING"
+          },
+          {
+            "selection_id": 40,
+            "event_id": "fR4p6gKt",
+            "league": "Championship 2026-2027",
+            "home": "Middlesbrough",
+            "away": "Derby",
+            "kickoff_utc": "2026-12-05T12:30:00.000000+00:00",
+            "corners_ht": null,
+            "status": "PENDING"
+          },
+          {
+            "selection_id": 38,
+            "event_id": "Qg1JI3Hd",
+            "league": "Premier League 2026-2027",
+            "home": "Bournemouth",
+            "away": "Hull",
+            "kickoff_utc": "2026-12-05T15:00:00.000000+00:00",
+            "corners_ht": null,
+            "status": "PENDING"
+          },
+          {
+            "selection_id": 35,
+            "event_id": "fTu3QFz3",
+            "league": "Premier League 2026-2027",
+            "home": "Aston Villa",
+            "away": "Crystal Palace",
+            "kickoff_utc": "2026-12-05T15:00:00.000000+00:00",
+            "corners_ht": null,
+            "status": "PENDING"
+          },
+          {
+            "selection_id": 34,
+            "event_id": "QF06OASs",
+            "league": "Italia Serie B 2026-2027",
+            "home": "Padova",
+            "away": "L.R. Vicenza",
+            "kickoff_utc": "2026-12-05T16:15:00.000000+00:00",
+            "corners_ht": null,
+            "status": "PENDING"
+          }
+        ],
+        "doubles": [
+          {
+            "first_event_id": "CtGox9Y9",
+            "second_event_id": "fR4p6gKt",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "CtGox9Y9",
+            "second_event_id": "Qg1JI3Hd",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "CtGox9Y9",
+            "second_event_id": "fTu3QFz3",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "CtGox9Y9",
+            "second_event_id": "QF06OASs",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "fR4p6gKt",
+            "second_event_id": "Qg1JI3Hd",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "fR4p6gKt",
+            "second_event_id": "fTu3QFz3",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "fR4p6gKt",
+            "second_event_id": "QF06OASs",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "Qg1JI3Hd",
+            "second_event_id": "fTu3QFz3",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "Qg1JI3Hd",
+            "second_event_id": "QF06OASs",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "fTu3QFz3",
+            "second_event_id": "QF06OASs",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          }
+        ],
+        "wins": 0,
+        "losses": 0,
+        "pending": 10,
+        "void": 0,
+        "stake_total": 10,
+        "return_units": 0,
+        "profit": 0
+      },
+      {
+        "id": "prospective-2",
+        "source": "PROSPECTIVE",
+        "block_id": 2,
+        "registered_utc": "2026-12-04T19:39:15.200690+00:00",
+        "state": "PENDING",
+        "incomplete_reason": "",
+        "first_kickoff_utc": "2026-12-05T17:00:00.000000+00:00",
+        "matches": [
+          {
+            "selection_id": 41,
+            "event_id": "QmIiiOvJ",
+            "league": "Italia Serie A 2026-2027",
+            "home": "Frosinone",
+            "away": "Inter",
+            "kickoff_utc": "2026-12-05T17:00:00.000000+00:00",
+            "corners_ht": null,
+            "status": "PENDING"
+          },
+          {
+            "selection_id": 37,
+            "event_id": "baV7RcYA",
+            "league": "2. Bundesliga 2026-2027",
+            "home": "Hannover",
+            "away": "Hertha BSC",
+            "kickoff_utc": "2026-12-05T19:30:00.000000+00:00",
+            "corners_ht": null,
+            "status": "PENDING"
+          },
+          {
+            "selection_id": 39,
+            "event_id": "0QrBOg5F",
+            "league": "Premier League 2026-2027",
+            "home": "Brentford",
+            "away": "Manchester City",
+            "kickoff_utc": "2026-12-05T20:00:00.000000+00:00",
+            "corners_ht": null,
+            "status": "PENDING"
+          },
+          {
+            "selection_id": 43,
+            "event_id": "pfEgzm3M",
+            "league": "Australia A-League",
+            "home": "Sydney FC",
+            "away": "Melbourne Victory",
+            "kickoff_utc": "2026-12-06T06:00:00.000000+00:00",
+            "corners_ht": null,
+            "status": "PENDING"
+          },
+          {
+            "selection_id": 36,
+            "event_id": "zs0FKp4s",
+            "league": "Premier League 2026-2027",
+            "home": "Newcastle",
+            "away": "Sunderland",
+            "kickoff_utc": "2026-12-06T14:00:00.000000+00:00",
+            "corners_ht": null,
+            "status": "PENDING"
+          }
+        ],
+        "doubles": [
+          {
+            "first_event_id": "QmIiiOvJ",
+            "second_event_id": "baV7RcYA",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "QmIiiOvJ",
+            "second_event_id": "0QrBOg5F",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "QmIiiOvJ",
+            "second_event_id": "pfEgzm3M",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "QmIiiOvJ",
+            "second_event_id": "zs0FKp4s",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "baV7RcYA",
+            "second_event_id": "0QrBOg5F",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "baV7RcYA",
+            "second_event_id": "pfEgzm3M",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "baV7RcYA",
+            "second_event_id": "zs0FKp4s",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "0QrBOg5F",
+            "second_event_id": "pfEgzm3M",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "0QrBOg5F",
+            "second_event_id": "zs0FKp4s",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "pfEgzm3M",
+            "second_event_id": "zs0FKp4s",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          }
+        ],
+        "wins": 0,
+        "losses": 0,
+        "pending": 10,
+        "void": 0,
+        "stake_total": 10,
+        "return_units": 0,
+        "profit": 0
+      },
+      {
+        "id": "prospective-3",
+        "source": "PROSPECTIVE",
+        "block_id": 3,
+        "registered_utc": "2026-12-04T19:39:15.200690+00:00",
+        "state": "INCOMPLETE",
+        "incomplete_reason": "esperando cinco selecciones",
+        "first_kickoff_utc": "2026-12-11T10:45:00.000000+00:00",
+        "matches": [
+          {
+            "selection_id": 44,
+            "event_id": "2g3XS4ed",
+            "league": "Australia A-League",
+            "home": "Perth Glory",
+            "away": "Melbourne City",
+            "kickoff_utc": "2026-12-11T10:45:00.000000+00:00",
+            "corners_ht": null,
+            "status": "PENDING"
+          }
+        ],
+        "doubles": [],
+        "wins": 0,
+        "losses": 0,
+        "pending": 0,
+        "void": 0,
+        "stake_total": 0,
+        "return_units": 0,
+        "profit": 0
+      }
+    ]
+  }
+}
