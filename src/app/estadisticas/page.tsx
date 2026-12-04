@@ -4,6 +4,7 @@ import resultsData from "../../../public/data/public_results.json";
 import picksData from "../../../public/data/public_picks.json";
 import StatisticsCharts from "./StatisticsCharts";
 import CornerProfitChart from "./CornerProfitChart";
+import DoublesStatistics from "./DoublesStatistics";
 
 type HistoricalResult = {
   id: string | number;
@@ -112,6 +113,55 @@ function CornerLeagueTable({ rows }: { rows: CornerSummary[] }) {
       </table>
     </div>
   );
+}
+
+type IndividualSection = {
+  key: string; title: string; summary: CornerSummary; leagues: CornerSummary[];
+  evolution: ReturnType<typeof cornerEvolution>; rows: HistoricalResult[];
+};
+
+function IndividualAccordion({ market, defaultOpen = false }: { market: IndividualSection; defaultOpen?: boolean }) {
+  const settledResults = market.rows.filter((row) => ["won", "lost", "void", "push", "canceled"].includes(normalizeStatus(row.estado)))
+    .sort((a, b) => parseDate(b.fecha).getTime() - parseDate(a.fecha).getTime());
+  return <details className="statistics-accordion" open={defaultOpen}>
+    <summary role="button">
+      <span><small>Cuota de referencia 2.00</small><strong>{market.title} — Individual</strong></span>
+      <span className="accordion-summary-end">{market.summary.total} picks <i className="accordion-arrow" aria-hidden="true" /></span>
+    </summary>
+    <div className="statistics-accordion-content corner-market-section">
+      <div className="results-stats">
+        {[
+          ["Total de picks", String(market.summary.total)], ["Ganados", String(market.summary.won)],
+          ["Perdidos", String(market.summary.lost)], ["Pendientes", String(market.summary.pending)],
+          ["Nulos", String(market.summary.void)], ["Acierto", formatPercentage(market.summary.hitRate)],
+          ["Beneficio", `${market.summary.profit >= 0 ? "+" : ""}${market.summary.profit.toFixed(2)} u`],
+          ["ROI", formatPercentage(market.summary.roi, true)],
+          ["Cuota media", market.summary.averageOdds?.toFixed(2) ?? "—"],
+        ].map(([label, value]) => (
+          <article className="stat-card" key={label}><span>{label}</span><strong>{value}</strong></article>
+        ))}
+      </div>
+      {market.summary.won + market.summary.lost === 0 && <p className="corner-empty-sample">Sin muestra suficiente de resultados liquidados para calcular acierto o ROI.</p>}
+      <div className="corner-market-details">
+        <div><h3>Beneficio acumulado</h3><CornerProfitChart points={market.evolution} label={market.title} /></div>
+        <div><h3>Por liga</h3>{market.leagues.length ? <CornerLeagueTable rows={market.leagues} /> : <p className="corner-empty-sample">Todavía no hay picks registrados en este mercado.</p>}</div>
+      </div>
+      <details className="double-block individual-history">
+        <summary><span><strong>Histórico de resultados</strong><small>{settledResults.length} liquidados</small></span><i className="accordion-arrow" aria-hidden="true" /></summary>
+        <div className="double-block-content">
+          {settledResults.length ? <div className="results-table-wrap"><table className="results-table">
+            <thead><tr><th>Fecha</th><th>Partido</th><th>Liga</th><th>Estado</th><th>Cuota</th></tr></thead>
+            <tbody>{settledResults.map((row) => <tr key={row.id}>
+              <td data-label="Fecha">{formatDate(row.fecha)}</td>
+              <td data-label="Partido"><strong>{row.local} – {row.visitante}</strong></td>
+              <td data-label="Liga">{row.liga}</td><td data-label="Estado">{normalizeStatus(row.estado)}</td>
+              <td data-label="Cuota">{row.cuota.toFixed(2)}</td>
+            </tr>)}</tbody>
+          </table></div> : <p className="corner-empty-sample">Todavía no hay resultados liquidados.</p>}
+        </div>
+      </details>
+    </div>
+  </details>;
 }
 
 export const metadata: Metadata = {
@@ -231,7 +281,7 @@ export default function StatisticsPage() {
     const leagues = [...new Set(rows.map((row) => row.liga))]
       .map((league) => cornerSummary(league, rows.filter((row) => row.liga === league)))
       .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "es"));
-    return { ...market, summary: cornerSummary(market.title, rows), leagues, evolution: cornerEvolution(rows) };
+    return { ...market, summary: cornerSummary(market.title, rows), leagues, evolution: cornerEvolution(rows), rows };
   });
   const results: CalculatedResult[] = historicalResults.filter((result) => result.roi_tipo !== "TEORICO").map((result) => ({
     ...result,
@@ -309,47 +359,17 @@ export default function StatisticsPage() {
           <p className="corner-statistics-note">Resultados del seguimiento real. Cuota de referencia fija 2.00; beneficio y ROI teóricos con 1 unidad por pick liquidado. Los pendientes y nulos no cuentan en la rentabilidad.</p>
         </section>
 
-        {cornerSections.map((market) => (
-          <section className="statistics-section corner-market-section" aria-labelledby={`corner-${market.key}`} key={market.key}>
-            <div className="section-heading">
-              <div><span className="section-kicker">Cuota de referencia 2.00</span><h2 id={`corner-${market.key}`}>{market.title}</h2></div>
-              <span className="pick-count">{market.summary.total} picks</span>
-            </div>
-            <div className="results-stats">
-              {[
-                ["Total de picks", String(market.summary.total)],
-                ["Ganados", String(market.summary.won)],
-                ["Perdidos", String(market.summary.lost)],
-                ["Pendientes", String(market.summary.pending)],
-                ["Nulos", String(market.summary.void)],
-                ["Acierto", formatPercentage(market.summary.hitRate)],
-                ["Beneficio", `${market.summary.profit >= 0 ? "+" : ""}${market.summary.profit.toFixed(2)} u`],
-                ["ROI", formatPercentage(market.summary.roi, true)],
-                ["Cuota media", market.summary.averageOdds?.toFixed(2) ?? "—"],
-              ].map(([label, value]) => (
-                <article className="stat-card" key={label}><span>{label}</span><strong>{value}</strong></article>
-              ))}
-            </div>
-            {market.summary.won + market.summary.lost === 0 ? (
-              <p className="corner-empty-sample">Sin muestra suficiente de resultados liquidados para calcular acierto o ROI.</p>
-            ) : null}
-            <div className="corner-market-details">
-              <div>
-                <h3>Beneficio acumulado</h3>
-                <CornerProfitChart points={market.evolution} label={market.title} />
-              </div>
-              <div>
-                <h3>Por liga</h3>
-                {market.leagues.length ? <CornerLeagueTable rows={market.leagues} /> : <p className="corner-empty-sample">Todavía no hay picks registrados en este mercado.</p>}
-              </div>
-            </div>
-          </section>
-        ))}
+        <IndividualAccordion market={cornerSections[0]} defaultOpen />
+        <details className="statistics-accordion">
+          <summary role="button"><span><small>Cuota doble teórica 4.00 · 1 u ficticia</small><strong>Over 4.5 córners HT — Dobles</strong></span><i className="accordion-arrow" aria-hidden="true" /></summary>
+          <div className="statistics-accordion-content"><DoublesStatistics /></div>
+        </details>
+        <IndividualAccordion market={cornerSections[1]} />
 
-        <section className="statistics-section" aria-labelledby="goal-history-title">
-          <div className="section-heading"><div><span className="section-kicker">Archivo</span><h2 id="goal-history-title">Histórico de mercados de goles</h2></div></div>
-          <p className="corner-statistics-note">Over/Under 2.5, Ambos marcan y los demás mercados de goles conservan su histórico y gráficos.</p>
-        </section>
+        <details className="statistics-accordion">
+          <summary role="button"><span><small>Cuotas históricas registradas</small><strong>Histórico de mercados de goles</strong></span><i className="accordion-arrow" aria-hidden="true" /></summary>
+          <div className="statistics-accordion-content">
+            <p className="corner-statistics-note">Over/Under 2.5, Ambos marcan y los demás mercados de goles conservan su histórico y gráficos.</p>
         <section aria-labelledby="statistics-summary-title">
           <div className="section-heading">
             <div>
@@ -432,6 +452,8 @@ export default function StatisticsPage() {
             </table>
           </div>
         </section>
+          </div>
+        </details>
       </div>
 
     </main>

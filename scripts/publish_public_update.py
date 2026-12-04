@@ -61,6 +61,14 @@ DATASETS = (
         "public/data/public_results.json",
         RESULT_STATUSES,
     ),
+    PublicDataset(
+        "corner_doubles",
+        PRIVATE_ROOT / "scripts" / "export_public_corner_doubles.py",
+        PRIVATE_ROOT / "public_export" / "public_corner_doubles.json",
+        PROJECT_ROOT / "public" / "data" / "public_corner_doubles.json",
+        "public/data/public_corner_doubles.json",
+        set(),
+    ),
 )
 
 
@@ -121,14 +129,63 @@ def validate_record(record: Any, index: int, dataset: PublicDataset) -> None:
         raise ValueError(f"{label} tiene una probabilidad fuera de rango.")
 
 
+def validate_corner_doubles(payload: Any) -> list[dict[str, Any]]:
+    if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+        raise ValueError("El JSON de dobles debe tener la estructura versionada esperada.")
+    if (payload.get("single_odds"), payload.get("double_odds"), payload.get("stake_per_double")) != (2.0, 4.0, 1.0):
+        raise ValueError("Cuotas o importe ficticio de dobles incoherentes.")
+    records: list[dict[str, Any]] = []
+    for section_name, expected_source in (("historical", "RETROSPECTIVE"), ("prospective", "PROSPECTIVE")):
+        seen_events: set[str] = set()
+        section = payload.get(section_name)
+        if not isinstance(section, dict) or not isinstance(section.get("summary"), dict) or not isinstance(section.get("blocks"), list):
+            raise ValueError(f"Apartado {section_name} de dobles incompleto.")
+        if section_name == "historical" and not section.get("cutoff_utc"):
+            raise ValueError("Falta el corte del histórico retrospectivo.")
+        blocks = section["blocks"]
+        if section["summary"].get("blocks_total") != len(blocks):
+            raise ValueError(f"Número de bloques {section_name} incoherente.")
+        if section["summary"].get("doubles_total") != sum(len(block.get("doubles", [])) for block in blocks if isinstance(block, dict)):
+            raise ValueError(f"Número de dobles {section_name} incoherente.")
+        for block in blocks:
+            if not isinstance(block, dict) or block.get("source") != expected_source:
+                raise ValueError(f"Bloque {section_name} inválido.")
+            matches, doubles = block.get("matches"), block.get("doubles")
+            if not isinstance(matches, list) or not isinstance(doubles, list) or len(matches) > 5 or len(doubles) not in (0, 10):
+                raise ValueError(f"Composición de bloque {section_name} inválida.")
+            ids = [match.get("event_id") for match in matches if isinstance(match, dict)]
+            if len(ids) != len(matches) or len(ids) != len(set(ids)) or not all(isinstance(item, str) and item for item in ids):
+                raise ValueError(f"Partidos duplicados o ausentes en {section_name}.")
+            if doubles and len(matches) != 5:
+                raise ValueError("Diez dobles requieren cinco partidos distintos.")
+            if seen_events.intersection(ids):
+                raise ValueError(f"Partido repetido entre bloques {section_name}.")
+            seen_events.update(ids)
+            if doubles:
+                pair_keys = {(item.get("first_event_id"), item.get("second_event_id")) for item in doubles if isinstance(item, dict)}
+                expected_pairs = {(ids[i], ids[j]) for i in range(5) for j in range(i + 1, 5)}
+                if len(pair_keys) != 10 or pair_keys != expected_pairs:
+                    raise ValueError(f"Dobles duplicadas o incompletas en {section_name}.")
+            if section_name == "prospective":
+                if doubles and not (block.get("registered_utc") and block.get("first_kickoff_utc") and
+                                    block["registered_utc"] < block["first_kickoff_utc"]):
+                    raise ValueError("Bloque prospectivo no registrado antes del inicio.")
+            records.append(block)
+    return records
+
+
 def read_and_validate(dataset: PublicDataset) -> tuple[list[dict[str, Any]], bytes]:
     if not dataset.source.is_file():
         raise FileNotFoundError(f"No existe el JSON exportado: {dataset.source}")
 
     source_bytes = dataset.source.read_bytes()
     records = json.loads(source_bytes.decode("utf-8"))
-    if not isinstance(records, list) or not records:
-        raise ValueError(f"El JSON {dataset.name} debe contener al menos un registro.")
+    if dataset.name == "corner_doubles":
+        return validate_corner_doubles(records), source_bytes
+    if not isinstance(records, list):
+        raise ValueError(f"El JSON {dataset.name} debe ser una lista de registros.")
+    if dataset.name == "results" and not records:
+        raise ValueError("El JSON results debe contener al menos un registro.")
 
     for index, record in enumerate(records, start=1):
         validate_record(record, index, dataset)
@@ -314,8 +371,8 @@ def changed_git_paths(git: str) -> list[str]:
 def print_summary(summary: dict[str, Any]) -> None:
     print("\nResumen final")
     fields = (
-        "exported", "copied", "total_picks", "total_results", "build_ok",
-        "committed", "pushed", "git_skipped",
+        "exported", "copied", "total_picks", "total_results", "total_corner_doubles", "build_ok",
+        "committed", "pushed", "git_skipped", "failed_stage",
     )
     for field in fields:
         value = summary[field]
@@ -346,28 +403,40 @@ def main() -> int:
         "copied": False,
         "total_picks": 0,
         "total_results": 0,
+        "total_corner_doubles": 0,
         "build_ok": False,
         "committed": False,
         "pushed": False,
         "git_skipped": args.no_git,
+        "failed_stage": "",
     }
+    stage = ""
 
     try:
         for dataset in DATASETS:
+            stage = f"export_{dataset.name}"
             if not dataset.exporter.is_file():
                 raise FileNotFoundError(f"No existe el exportador privado: {dataset.exporter}")
             run([exporter_python(), str(dataset.exporter)], cwd=PRIVATE_ROOT)
         summary["exported"] = True
 
+        stage = "prepare_copy"
         cleanup_stale_temporaries()
         check_directory_writable(PROJECT_ROOT / "public" / "data")
 
-        for dataset in DATASETS:
+        # Validate both sources before replacing either public JSON.
+        validated = {}
+        for dataset in reversed(DATASETS):
+            stage = f"validate_{dataset.name}"
             records, source_bytes = read_and_validate(dataset)
             summary[f"total_{dataset.name}"] = len(records)
-            copy_atomically(dataset, source_bytes)
+            validated[dataset.name] = source_bytes
+        for dataset in DATASETS:
+            stage = f"copy_{dataset.name}"
+            copy_atomically(dataset, validated[dataset.name])
         summary["copied"] = True
 
+        stage = "build"
         npm = executable("npm.cmd" if os.name == "nt" else "npm")
         run([npm, "run", "build"], cwd=PROJECT_ROOT)
         summary["build_ok"] = True
@@ -393,6 +462,7 @@ def main() -> int:
         OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError,
         subprocess.CalledProcessError,
     ) as error:
+        summary["failed_stage"] = stage
         print(f"Error: {error}", file=sys.stderr)
         print_traceback()
         return 1
