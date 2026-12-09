@@ -1128,8 +1128,8 @@
       }
     ],
     "source_counts": {
-      "local_selections": 50,
-      "local_publications": 45,
+      "local_selections": 51,
+      "local_publications": 46,
       "settled_at_cutoff": 33,
       "settled_unpublished_at_cutoff": 5
     }
@@ -1523,8 +1523,8 @@
             "home": "Benevento",
             "away": "Padova",
             "kickoff_utc": "2026-12-08T11:30:00.000000+00:00",
-            "corners_ht": null,
-            "status": "PENDING"
+            "corners_ht": 6,
+            "status": "WON"
           },
           {
             "selection_id": 50,
@@ -1684,8 +1684,18 @@
         "registered_utc": "2026-12-07T11:22:58.454891+00:00",
         "state": "INCOMPLETE",
         "incomplete_reason": "esperando cinco selecciones",
-        "first_kickoff_utc": "2026-12-13T14:00:00.000000+00:00",
+        "first_kickoff_utc": "2026-12-11T19:45:00.000000+00:00",
         "matches": [
+          {
+            "selection_id": 51,
+            "event_id": "f1eBYCTF",
+            "league": "Italia Serie A 2026-2027",
+            "home": "Udinese",
+            "away": "Frosinone",
+            "kickoff_utc": "2026-12-11T19:45:00.000000+00:00",
+            "corners_ht": null,
+            "status": "PENDING"
+          },
           {
             "selection_id": 47,
             "event_id": "Op5wFtYI",

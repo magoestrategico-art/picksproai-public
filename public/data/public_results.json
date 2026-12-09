@@ -5206,5 +5206,26 @@
     "roi_tipo": "TEORICO",
     "modelo": "corners_individual_calibrated_v1",
     "source": "corners_manual_standard_odds"
+  },
+  {
+    "id": 2000000044,
+    "event_id": "EJiCBq6j",
+    "market_key": "corners_ht_over45",
+    "fecha": "2026-12-08",
+    "hora_utc": "2026-12-08T11:30:00.000000+00:00",
+    "liga": "Italia Serie B 2026-2027",
+    "local": "Benevento",
+    "visitante": "Padova",
+    "mercado": "Over 4,5 córners HT · CUOTA ESTÁNDAR ESTIMADA",
+    "seleccion": "Over 4,5 córners HT",
+    "cuota": 2.0,
+    "probabilidad": 52.73,
+    "ev": 5.45,
+    "categoria": "EXPERIMENTAL",
+    "estado": "won",
+    "cuota_tipo": "CUOTA_ESTANDAR_ESTIMADA",
+    "roi_tipo": "TEORICO",
+    "modelo": "corners_individual_calibrated_v1.operational.v1",
+    "source": "corners_manual_standard_odds"
   }
 ]
