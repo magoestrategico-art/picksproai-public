@@ -1128,8 +1128,8 @@
       }
     ],
     "source_counts": {
-      "local_selections": 54,
-      "local_publications": 49,
+      "local_selections": 56,
+      "local_publications": 51,
       "settled_at_cutoff": 33,
       "settled_unpublished_at_cutoff": 5
     }
