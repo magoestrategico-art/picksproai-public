@@ -1,9 +1,12 @@
 import resultsData from "../../public/data/public_results.json";
+import { FT_MARKET } from "./corner-performance";
 
 type HistoricalResult = {
   liga: string;
   cuota: number;
   estado: string;
+  roi_tipo?: string;
+  market_key?: string;
 };
 
 export type LeaguePerformance = {
@@ -39,7 +42,7 @@ function normalizeStatus(status: string) {
 export function getLeaguePerformances(): LeaguePerformance[] {
   const groups = new Map<string, HistoricalResult[]>();
 
-  for (const result of historicalResults) {
+  for (const result of historicalResults.filter((item) => item.roi_tipo !== "TEORICO" && item.market_key !== FT_MARKET)) {
     const group = groups.get(result.liga) ?? [];
     group.push(result);
     groups.set(result.liga, group);

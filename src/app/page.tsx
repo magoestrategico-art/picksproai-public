@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { statSync } from "node:fs";
+import path from "node:path";
 import picksData from "../../public/data/public_picks.json";
-import resultsData from "../../public/data/public_results.json";
+import { cornerResults, cornerSummary, prospectiveDoubleSummary, FT_MARKET } from "../lib/corner-performance";
 
 export const metadata: Metadata = {
   title: { absolute: "PicksProAI | Pronósticos de fútbol con estadísticas verificables" },
@@ -34,10 +36,25 @@ type Pick = {
   ev: number;
   categoria: string;
   estado: string;
+  cuota_tipo?: string;
+  roi_tipo?: string;
+  market_key?: string;
 };
 
 const picks = picksData as Pick[];
-const historicalResults = resultsData as Pick[];
+const dataFiles = ["public_picks.json", "public_results.json", "public_corner_doubles.json"];
+const latestDataUpdate = new Date(Math.max(...dataFiles.map((file) =>
+  statSync(path.join(process.cwd(), "public", "data", file)).mtimeMs
+)));
+const lastUpdated = new Intl.DateTimeFormat("es-ES", {
+  timeZone: "Europe/Madrid",
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+}).format(latestDataUpdate).replace(",", "");
 
 const formatDate = (date: string) => {
   const parsedDate = new Date(date.includes("T") ? date : `${date}T12:00:00`);
@@ -49,12 +66,6 @@ const formatDate = (date: string) => {
   }).format(parsedDate);
 };
 
-const parseHistoricalDate = (date: string) => {
-  const shortDate = /^(\d{2})\.(\d{2})$/.exec(date);
-  if (shortDate) return new Date(2026, Number(shortDate[2]) - 1, Number(shortDate[1]), 0, 0);
-  return new Date(date.includes("T") ? date : `${date}T00:00:00`);
-};
-
 const formatPercentage = (value: number, signed = false) =>
   `${signed && value >= 0 ? "+" : ""}${new Intl.NumberFormat("es-ES", {
     minimumFractionDigits: 1,
@@ -62,46 +73,17 @@ const formatPercentage = (value: number, signed = false) =>
   }).format(value)} %`;
 
 export default function Home() {
-  const publicPicks = picks;
-  const results = historicalResults.map((result) => ({
-    ...result,
-    normalizedStatus: result.estado.trim().toLowerCase(),
-  }));
-  const won = results.filter((result) => ["won", "acertado"].includes(result.normalizedStatus)).length;
-  const lost = results.filter((result) => ["lost", "fallado"].includes(result.normalizedStatus)).length;
-  const settled = won + lost;
-  const hitRate = settled > 0 ? (won / settled) * 100 : 0;
-  const netProfit = results.reduce((total, result) => {
-    if (["won", "acertado"].includes(result.normalizedStatus)) return total + result.cuota - 1;
-    if (["lost", "fallado"].includes(result.normalizedStatus)) return total - 1;
-    return total;
-  }, 0);
-  const roi = results.length > 0 ? (netProfit / results.length) * 100 : 0;
-  const latestDate = results.reduce<Date | null>((latest, result) => {
-    const current = parseHistoricalDate(result.fecha);
-    if (Number.isNaN(current.getTime())) return latest;
-    return latest === null || current > latest ? current : latest;
-  }, null);
-  const lastUpdated = latestDate
-    ? new Intl.DateTimeFormat("es-ES", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      }).format(latestDate).replace(",", "")
-    : "Sin datos";
-
-  const trustMetrics = [
-    { label: "Picks resueltos", value: results.length, note: "Histórico público" },
-    { label: "Ganados", value: won, note: "Resultados positivos" },
-    { label: "Perdidos", value: lost, note: "Resultados negativos" },
-    { label: "Acierto", value: formatPercentage(hitRate), note: "Sobre ganados y perdidos" },
-    { label: "ROI", value: formatPercentage(roi, true), note: "Stake fijo de 1 unidad", positive: roi >= 0 },
-    { label: "Beneficio neto", value: `${netProfit >= 0 ? "+" : ""}${netProfit.toFixed(2)} u`, note: "Unidades acumuladas", positive: netProfit >= 0 },
+  const publicPicks = picks.filter((pick) => pick.market_key !== FT_MARKET);
+  const individual = cornerSummary("Over 4.5 córners HT individual", cornerResults());
+  const doubles = prospectiveDoubleSummary();
+  const performanceCards = [
+    { title: "OVER 4.5 CÓRNERS HT", mode: "Individual — Cuota 2.00", simulated: false,
+      profit: individual.profit, roi: individual.roi, hitRate: individual.hitRate,
+      won: individual.won, lost: individual.lost, pending: individual.pending, total: individual.total },
+    { title: "OVER 4.5 CÓRNERS HT", mode: "Dobles — Cuota teórica 4.00", simulated: true,
+      profit: doubles.profit, roi: doubles.roi, hitRate: doubles.hit_rate,
+      won: doubles.won, lost: doubles.lost, pending: doubles.pending, total: doubles.doubles_total },
   ];
-
   return (
     <main>
       <header className="hero">
@@ -118,34 +100,32 @@ export default function Home() {
       </header>
 
       <div className="container content">
-        <section className="trust-section" aria-labelledby="stats-title">
+        <section className="corner-home-section" aria-labelledby="corner-home-title">
           <div className="section-heading">
             <div>
-              <span className="section-kicker">Histórico verificado</span>
-              <h2 id="stats-title">Rendimiento público</h2>
+              <span className="section-kicker">Seguimiento de córners</span>
+              <h2 id="corner-home-title">Rendimiento público de córners</h2>
             </div>
             <span className="last-updated"><i /> Última actualización: {lastUpdated}</span>
           </div>
-
-          <div className="trust-stats">
-            {trustMetrics.map((metric) => (
-              <article className="stat-card trust-stat-card" key={metric.label}>
-                <span>{metric.label}</span>
-                <strong className={metric.positive === undefined ? "" : metric.positive ? "positive" : "negative"}>{metric.value}</strong>
-                <small>{metric.note}</small>
+          <div className="corner-home-grid">
+            {performanceCards.map((card) => (
+              <article className="corner-home-card" key={card.mode}>
+                <span className="section-kicker">{card.title}</span>
+                <h3>{card.mode}</h3>
+                {card.simulated && <p className="corner-home-note">Simulación prospectiva. El histórico retrospectivo se muestra por separado en Estadísticas.</p>}
+                <div className="corner-home-metrics">
+                  <div><span>Beneficio acumulado</span><strong className={card.profit >= 0 ? "positive" : "negative"}>{card.profit >= 0 ? "+" : ""}{card.profit.toFixed(2)} u</strong></div>
+                  <div><span>ROI</span><strong>{card.roi === null ? "—" : formatPercentage(card.roi, true)}</strong></div>
+                  <div><span>Acierto</span><strong>{card.hitRate === null ? "—" : formatPercentage(card.hitRate)}</strong></div>
+                  <div><span>Ganados</span><strong>{card.won}</strong></div>
+                  <div><span>Perdidos</span><strong>{card.lost}</strong></div>
+                  <div><span>Pendientes</span><strong>{card.pending}</strong></div>
+                  <div><span>Total</span><strong>{card.total}</strong></div>
+                </div>
+                <Link className="corner-home-link" href="/estadisticas">Ver seguimiento y resultados →</Link>
               </article>
             ))}
-          </div>
-
-          <div className="trust-summary">
-            <div>
-              <span className="trust-summary__label">Transparencia en datos</span>
-              <p>Histórico verificado de <strong>{results.length} picks resueltos</strong> con <strong>{formatPercentage(hitRate)} de acierto</strong> y ROI de <strong className={roi >= 0 ? "positive" : "negative"}>{formatPercentage(roi, true)}</strong>.</p>
-            </div>
-            <div className="trust-summary__actions">
-              <Link className="button-link" href="/resultados">Ver resultados</Link>
-              <Link className="button-link button-link--secondary" href="/estadisticas">Ver estadísticas</Link>
-            </div>
           </div>
         </section>
 
@@ -179,7 +159,7 @@ export default function Home() {
                   </div>
 
                   <div className="pick-metrics">
-                    <div><span>Cuota</span><strong>{pick.cuota.toFixed(2)}</strong></div>
+                    <div><span>{pick.cuota_tipo === "CUOTA_ESTANDAR_ESTIMADA" ? "Cuota estándar estimada" : "Cuota"}</span><strong>{pick.cuota.toFixed(2)}</strong></div>
                     <div><span>Probabilidad</span><strong>{pick.probabilidad}%</strong></div>
                     <div><span>EV</span><strong className="positive">+{pick.ev.toFixed(2)}%</strong></div>
                   </div>
@@ -187,7 +167,7 @@ export default function Home() {
               ))}
             </div>
           ) : (
-            <p className="empty-state">No hay picks activos en este momento.</p>
+            <p className="empty-state">Actualmente no hay picks activos.</p>
           )}
         </section>
       </div>

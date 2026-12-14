@@ -1,5 +1,6 @@
 import doublesData from "../../../public/data/public_corner_doubles.json";
 import CornerProfitChart from "./CornerProfitChart";
+import { prospectiveDoubleSummary } from "../../lib/corner-performance";
 
 type Match = {
   event_id: string; league: string; home: string; away: string;
@@ -129,6 +130,6 @@ export default function DoublesStatistics() {
     <p className="corner-statistics-note">Seguimiento ficticio de los mismos picks HT. Cinco partidos distintos por bloque, diez dobles, cuota individual teórica {data.single_odds.toFixed(2)}, cuota doble {data.double_odds.toFixed(2)} e importe ficticio {data.stake_per_double.toFixed(0)} unidad por doble. No se realizan apuestas.</p>
     {counts && <p className="corner-statistics-note">Fuente local: {counts.local_selections} selecciones HT registradas, {counts.local_publications} publicadas individualmente. El histórico usa {counts.settled_at_cutoff} liquidadas del seguimiento, incluidas {counts.settled_unpublished_at_cutoff} que no llegaron a publicarse como picks individuales.</p>}
     <DoubleSection title="Retrospectivo" note={`Simulación inicial calculada desde los resultados originales del seguimiento. ${excluded} partidos de bloques incompletos quedan fuera del balance.`} section={data.historical} />
-    <DoubleSection title="Prospectivo" note="Bloques registrados antes del primer partido y congelados al llegar a cinco selecciones. Los pendientes no cuentan en beneficio ni ROI; un bloque iniciado incompleto nunca se rellena después." section={data.prospective} />
+    <DoubleSection title="Prospectivo" note="Simulación prospectiva: bloques registrados antes del primer partido y congelados al llegar a cinco selecciones. Los pendientes no cuentan en beneficio ni ROI; un bloque iniciado incompleto nunca se rellena después." section={{ ...data.prospective, summary: prospectiveDoubleSummary() }} />
   </div>;
 }

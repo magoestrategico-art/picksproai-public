@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import resultsData from "../../../public/data/public_results.json";
-import picksData from "../../../public/data/public_picks.json";
 import StatisticsCharts from "./StatisticsCharts";
 import CornerProfitChart from "./CornerProfitChart";
 import DoublesStatistics from "./DoublesStatistics";
+import { cornerResults, cornerSummary, type CornerSummary, HT_MARKET, FT_MARKET } from "../../lib/corner-performance";
 
 type HistoricalResult = {
   id: string | number;
@@ -35,50 +35,9 @@ type PerformanceRow = {
 };
 
 const historicalResults = resultsData as HistoricalResult[];
-const activePicks = picksData as HistoricalResult[];
 const CORNER_MARKETS = [
-  { key: "corners_ht_over45", title: "Over 4.5 córners HT" },
-  { key: "corners_ft_over125", title: "Over 12.5 córners FT" },
+  { key: HT_MARKET, title: "Over 4.5 córners HT" },
 ] as const;
-
-type CornerSummary = {
-  name: string;
-  total: number;
-  won: number;
-  lost: number;
-  pending: number;
-  void: number;
-  hitRate: number | null;
-  profit: number;
-  roi: number | null;
-  averageOdds: number | null;
-};
-
-function cornerSummary(name: string, rows: HistoricalResult[]): CornerSummary {
-  const won = rows.filter((row) => normalizeStatus(row.estado) === "won");
-  const lost = rows.filter((row) => normalizeStatus(row.estado) === "lost");
-  const pending = rows.filter((row) => ["pending", "pendiente", "active"].includes(normalizeStatus(row.estado))).length;
-  const voidCount = rows.filter((row) => ["void", "push", "canceled"].includes(normalizeStatus(row.estado))).length;
-  const settled = [...won, ...lost];
-  const profit = settled.reduce((sum, row) => sum + profitFor(row), 0);
-  return {
-    name, total: rows.length, won: won.length, lost: lost.length, pending, void: voidCount,
-    hitRate: settled.length ? (won.length / settled.length) * 100 : null,
-    profit,
-    roi: settled.length ? (profit / settled.length) * 100 : null,
-    averageOdds: rows.length ? rows.reduce((sum, row) => sum + row.cuota, 0) / rows.length : null,
-  };
-}
-
-function cornerResults() {
-  const unique = new Map<string, HistoricalResult>();
-  for (const row of [...historicalResults, ...activePicks]) {
-    if (!CORNER_MARKETS.some((market) => market.key === row.market_key)) continue;
-    const identity = row.event_id ? `${row.market_key}:${row.event_id}` : String(row.id);
-    if (!unique.has(identity) || normalizeStatus(row.estado) !== "pending") unique.set(identity, row);
-  }
-  return [...unique.values()];
-}
 
 function cornerEvolution(rows: HistoricalResult[]) {
   let cumulative = 0;
@@ -283,7 +242,7 @@ export default function StatisticsPage() {
       .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "es"));
     return { ...market, summary: cornerSummary(market.title, rows), leagues, evolution: cornerEvolution(rows), rows };
   });
-  const results: CalculatedResult[] = historicalResults.filter((result) => result.roi_tipo !== "TEORICO").map((result) => ({
+  const results: CalculatedResult[] = historicalResults.filter((result) => result.roi_tipo !== "TEORICO" && result.market_key !== FT_MARKET).map((result) => ({
     ...result,
     normalizedStatus: normalizeStatus(result.estado),
     profit: profitFor(result),
@@ -364,8 +323,6 @@ export default function StatisticsPage() {
           <summary role="button"><span><small>Cuota doble teórica 4.00 · 1 u ficticia</small><strong>Over 4.5 córners HT — Dobles</strong></span><i className="accordion-arrow" aria-hidden="true" /></summary>
           <div className="statistics-accordion-content"><DoublesStatistics /></div>
         </details>
-        <IndividualAccordion market={cornerSections[1]} />
-
         <details className="statistics-accordion">
           <summary role="button"><span><small>Cuotas históricas registradas</small><strong>Histórico de mercados de goles</strong></span><i className="accordion-arrow" aria-hidden="true" /></summary>
           <div className="statistics-accordion-content">

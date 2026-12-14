@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import resultsData from "../../../public/data/public_results.json";
+import { FT_MARKET } from "../../lib/corner-performance";
 
 type Result = {
   id: string | number;
@@ -12,6 +13,9 @@ type Result = {
   seleccion: string;
   cuota: number;
   estado: string;
+  cuota_tipo?: string;
+  roi_tipo?: string;
+  market_key?: string;
 };
 
 type NormalizedStatus = "won" | "lost" | "push" | "void" | "canceled" | "other";
@@ -69,26 +73,27 @@ function formatDate(date: string) {
 }
 
 export default function ResultsPage() {
-  const results = historicalResults.map((result) => ({
+  const results = historicalResults.filter((result) => result.market_key !== FT_MARKET).map((result) => ({
     ...result,
     normalizedStatus: normalizeStatus(result.estado),
   }));
-  const won = results.filter((result) => result.normalizedStatus === "won").length;
-  const lost = results.filter((result) => result.normalizedStatus === "lost").length;
-  const push = results.filter((result) => result.normalizedStatus === "push").length;
-  const voidCount = results.filter((result) => result.normalizedStatus === "void").length;
-  const canceled = results.filter((result) => result.normalizedStatus === "canceled").length;
+  const actualResults = results.filter((result) => result.roi_tipo !== "TEORICO");
+  const won = actualResults.filter((result) => result.normalizedStatus === "won").length;
+  const lost = actualResults.filter((result) => result.normalizedStatus === "lost").length;
+  const push = actualResults.filter((result) => result.normalizedStatus === "push").length;
+  const voidCount = actualResults.filter((result) => result.normalizedStatus === "void").length;
+  const canceled = actualResults.filter((result) => result.normalizedStatus === "canceled").length;
   const settled = won + lost;
   const hitRate = settled > 0 ? (won / settled) * 100 : null;
-  const netProfit = results.reduce((total, result) => {
+  const netProfit = actualResults.reduce((total, result) => {
     if (result.normalizedStatus === "won") return total + (result.cuota - 1);
     if (result.normalizedStatus === "lost") return total - 1;
     return total;
   }, 0);
-  const roi = results.length > 0 ? (netProfit / results.length) * 100 : null;
+  const roi = actualResults.length > 0 ? (netProfit / actualResults.length) * 100 : null;
 
   const metrics = [
-    { label: "Total resultados", value: results.length, note: "Historial publicado" },
+    { label: "Total resultados", value: actualResults.length, note: "Cuotas reales; simulaciones excluidas" },
     { label: "Ganados", value: won, note: "Picks acertados" },
     { label: "Perdidos", value: lost, note: "Picks fallados" },
     { label: "Push", value: push, note: "Stake devuelto" },
@@ -167,7 +172,7 @@ export default function ResultsPage() {
                         </td>
                         <td data-label="Mercado">{result.mercado}</td>
                         <td data-label="Selección"><strong>{result.seleccion}</strong></td>
-                        <td data-label="Cuota"><strong>{result.cuota.toFixed(2)}</strong></td>
+                        <td data-label="Cuota"><strong>{result.cuota.toFixed(2)}</strong>{result.cuota_tipo === "CUOTA_ESTANDAR_ESTIMADA" && <small>Estándar estimada · ROI teórico</small>}</td>
                         <td data-label="Estado">
                           <span className={`result-badge result-badge--${status.className}`}>{status.label}</span>
                         </td>
