@@ -5353,5 +5353,26 @@
     "roi_tipo": "TEORICO",
     "modelo": "corners_individual_calibrated_v1.operational.v1",
     "source": "corners_manual_standard_odds"
+  },
+  {
+    "id": 2000000043,
+    "event_id": "YcmJRJHO",
+    "market_key": "corners_ht_over45",
+    "fecha": "2026-12-14",
+    "hora_utc": "2026-12-14T20:00:00.000000+00:00",
+    "liga": "Premier League 2026-2027",
+    "local": "Hull",
+    "visitante": "Tottenham",
+    "mercado": "Over 4,5 córners HT · CUOTA ESTÁNDAR ESTIMADA",
+    "seleccion": "Over 4,5 córners HT",
+    "cuota": 2.0,
+    "probabilidad": 55.44,
+    "ev": 10.87,
+    "categoria": "EXPERIMENTAL",
+    "estado": "lost",
+    "cuota_tipo": "CUOTA_ESTANDAR_ESTIMADA",
+    "roi_tipo": "TEORICO",
+    "modelo": "corners_individual_calibrated_v1.operational.v1",
+    "source": "corners_manual_standard_odds"
   }
 ]

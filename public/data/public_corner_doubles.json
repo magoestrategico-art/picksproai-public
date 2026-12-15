@@ -1128,26 +1128,26 @@
       }
     ],
     "source_counts": {
-      "local_selections": 56,
-      "local_publications": 51,
+      "local_selections": 60,
+      "local_publications": 55,
       "settled_at_cutoff": 33,
       "settled_unpublished_at_cutoff": 5
     }
   },
   "prospective": {
     "summary": {
-      "blocks_total": 5,
+      "blocks_total": 6,
       "blocks_finished": 3,
-      "blocks_pending": 0,
+      "blocks_pending": 1,
       "blocks_incomplete": 2,
-      "matches_used": 15,
-      "doubles_total": 30,
+      "matches_used": 20,
+      "doubles_total": 40,
       "won": 12,
       "lost": 18,
-      "pending": 0,
+      "pending": 10,
       "void": 0,
       "hit_rate": 40.0,
-      "investment_total": 30,
+      "investment_total": 40,
       "investment_settled": 30,
       "return_units": 48.0,
       "profit": 18.0,
@@ -1718,8 +1718,8 @@
             "home": "Hull",
             "away": "Tottenham",
             "kickoff_utc": "2026-12-14T20:00:00.000000+00:00",
-            "corners_ht": null,
-            "status": "PENDING"
+            "corners_ht": 4,
+            "status": "LOST"
           }
         ],
         "doubles": [],
@@ -1736,8 +1736,8 @@
         "source": "PROSPECTIVE",
         "block_id": 5,
         "registered_utc": "2026-12-14T19:06:42.971266+00:00",
-        "state": "INCOMPLETE",
-        "incomplete_reason": "esperando cinco selecciones",
+        "state": "PENDING",
+        "incomplete_reason": "",
         "first_kickoff_utc": "2026-12-18T08:40:00.000000+00:00",
         "matches": [
           {
@@ -1761,12 +1761,182 @@
             "status": "PENDING"
           },
           {
+            "selection_id": 57,
+            "event_id": "61OFdvHb",
+            "league": "Premier League 2026-2027",
+            "home": "Brentford",
+            "away": "Newcastle",
+            "kickoff_utc": "2026-12-19T12:30:00.000000+00:00",
+            "corners_ht": null,
+            "status": "PENDING"
+          },
+          {
             "selection_id": 53,
             "event_id": "6PGrXstf",
             "league": "Championship 2026-2027",
             "home": "Middlesbrough",
             "away": "Portsmouth",
             "kickoff_utc": "2026-12-19T15:00:00.000000+00:00",
+            "corners_ht": null,
+            "status": "PENDING"
+          },
+          {
+            "selection_id": 58,
+            "event_id": "dY1e9H04",
+            "league": "Premier League 2026-2027",
+            "home": "Manchester City",
+            "away": "Hull",
+            "kickoff_utc": "2026-12-19T15:00:00.000000+00:00",
+            "corners_ht": null,
+            "status": "PENDING"
+          }
+        ],
+        "doubles": [
+          {
+            "first_event_id": "bH0Curu2",
+            "second_event_id": "2mENqLPa",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "bH0Curu2",
+            "second_event_id": "61OFdvHb",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "bH0Curu2",
+            "second_event_id": "6PGrXstf",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "bH0Curu2",
+            "second_event_id": "dY1e9H04",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "2mENqLPa",
+            "second_event_id": "61OFdvHb",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "2mENqLPa",
+            "second_event_id": "6PGrXstf",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "2mENqLPa",
+            "second_event_id": "dY1e9H04",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "61OFdvHb",
+            "second_event_id": "6PGrXstf",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "61OFdvHb",
+            "second_event_id": "dY1e9H04",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          },
+          {
+            "first_event_id": "6PGrXstf",
+            "second_event_id": "dY1e9H04",
+            "status": "PENDING",
+            "odds": 4.0,
+            "stake": 1.0,
+            "return_units": null,
+            "profit": null,
+            "detail": "esperando liquidación individual"
+          }
+        ],
+        "wins": 0,
+        "losses": 0,
+        "pending": 10,
+        "void": 0,
+        "stake_total": 10,
+        "return_units": 0,
+        "profit": 0
+      },
+      {
+        "id": "prospective-6",
+        "source": "PROSPECTIVE",
+        "block_id": 6,
+        "registered_utc": "2026-12-15T12:27:53.639261+00:00",
+        "state": "INCOMPLETE",
+        "incomplete_reason": "esperando cinco selecciones",
+        "first_kickoff_utc": "2026-12-20T16:30:00.000000+00:00",
+        "matches": [
+          {
+            "selection_id": 59,
+            "event_id": "byL7b0nn",
+            "league": "Premier League 2026-2027",
+            "home": "Arsenal",
+            "away": "Manchester Utd",
+            "kickoff_utc": "2026-12-20T16:30:00.000000+00:00",
+            "corners_ht": null,
+            "status": "PENDING"
+          },
+          {
+            "selection_id": 56,
+            "event_id": "CYyX7vgD",
+            "league": "Eredivisie 2026-2027",
+            "home": "PSV",
+            "away": "Zwolle",
+            "kickoff_utc": "2026-12-20T19:00:00.000000+00:00",
+            "corners_ht": null,
+            "status": "PENDING"
+          },
+          {
+            "selection_id": 60,
+            "event_id": "nuQVhdGN",
+            "league": "Premier League 2026-2027",
+            "home": "Chelsea",
+            "away": "Aston Villa",
+            "kickoff_utc": "2026-12-21T20:00:00.000000+00:00",
             "corners_ht": null,
             "status": "PENDING"
           }
